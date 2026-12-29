@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":semanticCommitTypeAll(chore)",
     "docker:pinDigests",
     "docker:enableMajor"
   ],
@@ -35,9 +34,15 @@
   ],
   "packageRules": [
     {
-      "matchFileNames": [
-        ".github/workflows/**"
-      ]
+      "description": "CI dependencies",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "Go toolchain and indirect modules that are compiled into the binary",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang", "toolchain", "indirect"],
+      "semanticCommitType": "fix"
     }
   ]
 }
